@@ -2,7 +2,7 @@
 
 A parody tee and tank for people who know which side of the valley is better.
 
-**Proposed fundraiser** for the [Whistler Mountain Ski Patrol Society](https://www.whistlerpatrolsociety.ca/), which educates the public about ski patrol and raises support for mountain safety in Whistler, BC. This is a proposal: nothing has been agreed with the Society yet.
+**Proposed fundraiser** for the [Whistler Mountain Ski Patrol Society](https://www.whistlerpatrolsociety.ca/), which educates the public about ski patrol and raises support for mountain safety in Whistler, BC.
 
 ![Tee mockup](mockups/tee.png)
 
