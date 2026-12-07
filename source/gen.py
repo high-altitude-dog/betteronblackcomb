@@ -36,9 +36,9 @@ def front_block(k, badge_src):
 def back_block(k):
     def px(v):
         return f"{v*k:.1f}px"
-    items = ["POWDER", "TERRAIN PARK", "AUSSIES", "SNACKS", "ATHLETES", "FLOW"]
+    items = ["POWDER", "TERRAIN PARK", "TREES", "SNACKS", "ATHLETES", "FLOW"]
     rows = "\n".join(
-        f'    <div style="font-family:\'Bebas Neue\', sans-serif; font-size:{px(36)}; line-height:1; letter-spacing:{px(1)}">{t}</div>'
+        f'    <div style="font-family:\'Bebas Neue\', sans-serif; font-size:{px(34)}; line-height:1; letter-spacing:{px(1)}">{t}</div>'
         for t in items
     )
     rule = f'<div style="flex:1 1 0; height:{max(1, 1.5*k):.1f}px; background:{ICE}; opacity:.7"></div>'
@@ -50,11 +50,11 @@ def back_block(k):
     <div style="font-family:Oswald, sans-serif; font-weight:600; font-size:{px(14)}; letter-spacing:{px(5)}; padding-left:{px(5)}; color:{ICE}; line-height:1">BETTER:</div>
     {rule}
   </div>
-  <div style="display:flex; flex-direction:column; align-items:center; gap:{px(5)}; margin-top:{px(14)}">
+  <div style="display:flex; flex-direction:column; align-items:center; gap:{px(3)}; margin-top:{px(14)}">
 {rows}
   </div>
   <div style="font-family:'Bebas Neue', sans-serif; font-size:{px(30)}; letter-spacing:{px(2)}; line-height:1; color:{RED}; margin-top:{px(18)}">&hellip;SINCE 1980</div>
-  <div style="font-family:Oswald, sans-serif; font-weight:600; font-size:{px(12.5)}; letter-spacing:{px(2.5)}; padding-left:{px(2.5)}; line-height:1; color:{ICE}; margin-top:{px(9)}">#BETTERONBLACKCOMB</div>
+  <div style="font-family:'Bebas Neue', sans-serif; font-size:{px(27)}; letter-spacing:{px(1.5)}; line-height:1; color:#111; background:{ICE}; padding:{px(5)} {px(10)} {px(3)}; margin-top:{px(12)}; border-radius:{px(3)}">#BETTERONBLACKCOMB</div>
 </div>"""
 
 
@@ -83,12 +83,13 @@ def garment_svg(kind, view, gid):
         folds = "M150,300 Q160,420 140,520 M352,320 Q340,430 362,520 M108,180 Q140,230 128,270 M392,180 Q360,230 372,270"
     else:
         vb = "0 0 440 560"
-        dip = 150 if view == "front" else 96
-        body = (f"M150,12 Q220,{dip} 290,12 L330,12 C336,110 372,178 396,206 "
-                f"L400,548 Q220,556 40,548 L44,206 C68,178 104,110 110,12 Z")
-        collar = f"M150,12 Q220,{dip} 290,12"
-        hems = ("M44,532 Q220,540 396,532 M116,14 C110,110 78,176 56,200 M324,14 C330,110 362,176 384,200")
-        folds = "M120,330 Q130,430 112,520 M320,330 Q310,430 330,520"
+        dip = 150 if view == "front" else 62
+        body = (f"M160,12 Q220,{dip} 280,12 L314,12 C316,118 352,186 386,224 "
+                f"C370,330 366,420 380,498 Q220,600 60,498 "
+                f"C74,420 70,330 54,224 C88,186 124,118 126,12 Z")
+        collar = f"M160,12 Q220,{dip} 280,12"
+        hems = ("M66,486 Q220,582 374,486 M131,16 C129,116 96,180 64,214 M309,16 C311,116 344,180 376,214")
+        folds = "M118,300 Q132,400 112,470 M322,300 Q308,400 328,470"
     return f"""<svg aria-hidden="true" viewBox="{vb}" style="position:absolute; inset:0; width:100%; height:100%; overflow:visible">
   {shading_defs(gid)}
   <path d="{body}" style="fill:#151515; stroke:#000; stroke-width:2px; stroke-linejoin:round"></path>
@@ -107,13 +108,13 @@ def garment(kind, view, badge_src, gid):
         if view == "front":
             art, top = front_block(1, badge_src), 118
         else:
-            art, top = back_block(1), 84
+            art, top = back_block(1), 66
     else:
         w, h = 440, 560
         if view == "front":
             art, top = front_block(0.92, badge_src), 178
         else:
-            art, top = back_block(0.94), 104
+            art, top = back_block(0.8), 132
     return f"""<div style="display:flex; flex-direction:column; align-items:center; gap:14px">
   <div style="font-family:Oswald, sans-serif; font-weight:500; font-size:13px; letter-spacing:5px; color:#5c574d">{view.upper()}</div>
   <div style="position:relative; width:{w}px; height:{h}px">
@@ -126,8 +127,8 @@ def garment(kind, view, badge_src, gid):
 
 
 def board(kind, badge_src):
-    label = "TEE" if kind == "tee" else "TANK"
-    return f"""<div style="width:1280px; height:820px; box-sizing:border-box; padding:40px 56px 30px; background:#efe9dc; display:flex; flex-direction:column; gap:22px; font-family:Oswald, sans-serif; color:{INK}">
+    label = "TEE" if kind == "tee" else "ATHLETIC TANK"
+    return f"""<div style="width:1280px; height:820px; box-sizing:border-box; padding:34px 56px 24px; background:#efe9dc; display:flex; flex-direction:column; gap:16px; font-family:Oswald, sans-serif; color:{INK}">
   <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid {INK}; padding-bottom:14px">
     <div style="display:flex; align-items:baseline; gap:18px">
       <h1 style="margin:0; font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:46px; letter-spacing:1.5px; line-height:1">#BETTERONBLACKCOMB</h1>
@@ -140,14 +141,17 @@ def board(kind, badge_src):
 {garment(kind, "back", badge_src, kind + "b")}
   </div>
   <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #c9c1b0; padding-top:12px; font-size:14px; letter-spacing:.5px">
-    <div><span style="font-weight:600; letter-spacing:2px; color:{RED}">PROPOSED FUNDRAISER</span> &nbsp;for the Whistler Mountain Ski Patrol Society</div>
+    <div style="display:flex; flex-direction:column; gap:5px">
+      <div><span style="font-weight:600; letter-spacing:2px; color:{RED}">PROPOSED FUNDRAISER</span> &nbsp;for the Whistler Mountain Ski Patrol Society</div>
+      <div style="font-size:12.5px; color:#5c574d">The Blackcomb logo is one of the &#39;vintage&#39; designs. We&#39;d gladly acknowledge the logo&#39;s creator if we ever find out who it is (!!!)</div>
+    </div>
     <a href="https://www.whistlerpatrolsociety.ca/" style="color:{INK}; font-weight:500">whistlerpatrolsociety.ca</a>
   </div>
 </div>"""
 
 
 def print_board(badge_src):
-    k_front, k_back = 1.95, 1.75
+    k_front, k_back = 1.95, 1.7
     panel = "position:relative; background:#111; display:flex; justify-content:center; align-items:center; outline:1px dashed #8a8475; outline-offset:6px"
     cap = f"font-family:Oswald, sans-serif; font-weight:500; font-size:13px; letter-spacing:3px; color:#5c574d"
     return f"""<div style="width:1280px; height:1040px; box-sizing:border-box; padding:44px 56px; background:#efe9dc; display:flex; flex-direction:column; gap:30px; font-family:Oswald, sans-serif; color:{INK}">
@@ -239,7 +243,7 @@ if __name__ == "__main__":
     fonts = (pathlib.Path(__file__).parent / "fonts").resolve().as_uri()
     badge = (pathlib.Path(__file__).parent / "badge-clean.png").resolve().as_uri()
     (rnd / "front-print.html").write_text(standalone("Front print", f'<div style="width:600px; height:400px; display:flex; justify-content:center; align-items:center">{front_block(1.95, badge)}</div>', fonts))
-    (rnd / "back-print.html").write_text(standalone("Back print", f'<div style="width:600px; height:800px; display:flex; justify-content:center; align-items:center">{back_block(1.75)}</div>', fonts))
+    (rnd / "back-print.html").write_text(standalone("Back print", f'<div style="width:600px; height:800px; display:flex; justify-content:center; align-items:center">{back_block(1.7)}</div>', fonts))
     (rnd / "tee-mockup.html").write_text(standalone("Tee mockup", board("tee", badge), fonts, "#efe9dc"))
     (rnd / "tank-mockup.html").write_text(standalone("Tank mockup", board("tank", badge), fonts, "#efe9dc"))
     (rnd / "print-sheet.html").write_text(standalone("Print sheet", print_board(badge), fonts, "#efe9dc"))

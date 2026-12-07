@@ -16,11 +16,11 @@ A parody tee and tank for people who know which side of the valley is better.
 
 > BLACKCOMB MOUNTAIN…
 > BETTER:
-> POWDER · TERRAIN PARK · AUSSIES · SNACKS · ATHLETES · FLOW
+> POWDER · TERRAIN PARK · TREES · SNACKS · ATHLETES · FLOW
 > …SINCE 1980
 > #BETTERONBLACKCOMB
 
-Garment: black tee and black tank.
+Garments: a black tee, and a black athletic-fit tank with a tapered body and a curved hem. The #BETTERONBLACKCOMB hashtag sits on an ice-blue bar on the back so it reads from across the lift line.
 
 ## Print files
 
@@ -36,7 +36,7 @@ Inks for screen printing:
 | Colour | Hex |
 | --- | --- |
 | Red (scribble, "…SINCE 1980") | `#E0102A` |
-| Ice blue ("BETTER:", hashtag) | `#7FC4EF` |
+| Ice blue ("BETTER:", hashtag bar) | `#7FC4EF` |
 | Bone (main text) | `#F4EFE4` |
 | Badge | full-colour photo (CMYK / DTG) |
 
@@ -60,6 +60,10 @@ python3 source/render.py build   # writes PNGs to build/render/
 - `source/badge-clean.png`: the pin cut out of its background and upscaled
 - `source/scribble.txt`: the marker scribble paths (SVG)
 - `design/canvas/`: the Claude design-canvas source files
+
+## About the logo
+
+The Blackcomb logo is one of the 'vintage' designs. We'd gladly acknowledge the logo's creator if we ever find out who it is (!!!)
 
 ## Disclaimer
 
